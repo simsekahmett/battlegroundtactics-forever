@@ -2,7 +2,7 @@
 
 ## Summary
 
-One click posts your battleground tactic to instance chat. WSG, AB, Darkspear Islands and AV, in English or Turkish.
+One click posts your battleground tactic to instance chat. Calls for WSG, AB, Darkspear Islands and AV.
 
 ## Description
 
@@ -24,7 +24,6 @@ It is made for World of Warcraft Forever.
 - **Faction aware.** Alterac Valley and Arathi Basin plans follow the side you are playing in that match, also as a mercenary.
 - **Read before you send.** Point at a button to see the exact text.
 - **Preview anywhere.** Outside a battleground, clicks are only printed to your own chat.
-- **English and Turkish.** Switch the announcement language with the EN / TR button.
 - **Movable.** Drag the window where you like; it stays there.
 - **Lightweight.** No libraries, no setup.
 
@@ -43,7 +42,6 @@ It is made for World of Warcraft Forever.
 |---|---|
 | `/bgt` | Open or close the window |
 | `/bgt wsg`, `/bgt ab`, `/bgt dsi`, `/bgt av` | Open a specific battleground |
-| `/bgt en`, `/bgt tr` | Set the announcement language |
 | `/bgt reset` | Reset the window position |
 
 `/bgtactics` works too.

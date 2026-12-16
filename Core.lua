@@ -11,7 +11,7 @@ local PREFIX = '|cffffb020BGTactics:|r '
 local WIDTH, BUTTON_HEIGHT, GAP, PAD = 250, 24, 4, 8
 local CALLS = 4
 
-local frame, title, hint, languageButton
+local frame, title, hint
 local buttons, tabs = {}, {}
 local shown        -- key of the battleground the window is laid out for
 local current      -- key of the battleground the player is in
@@ -61,9 +61,7 @@ local function GetSide()
 end
 
 local function GetLines(call)
-  local lines = call[BGTacticsDB.language] or call.en
-
-  return lines[GetSide()] or lines
+  return call.lines[GetSide()] or call.lines
 end
 
 local function BuildMacro(call)
@@ -94,7 +92,6 @@ local function Refresh()
   local isInMatch = GetBattleground()
 
   title:SetText('BGTactics - ' .. battleground.name)
-  languageButton:SetText(BGTacticsDB.language:upper())
 
   if isInMatch then
     hint:SetText('Clicks talk in instance chat (/i)')
@@ -113,7 +110,7 @@ local function Refresh()
     button:SetShown(call ~= nil)
 
     if call ~= nil then
-      button:SetText(call.label[BGTacticsDB.language] or call.label.en)
+      button:SetText(call.label)
       -- Outside a battleground /i has no one to reach, so nothing is sent
       -- there
       button:SetAttribute('type1', isInMatch and 'macro' or nil)
@@ -193,12 +190,6 @@ local function Build()
   close:SetPoint('TOPRIGHT', -PAD + 2, -PAD + 2)
   close:SetScript('OnClick', function()
     ns.Hide()
-  end)
-
-  languageButton = CreateButton(frame, 34, 20, '')
-  languageButton:SetPoint('RIGHT', close, 'LEFT', -2, 0)
-  languageButton:SetScript('OnClick', function()
-    ns.SetLanguage(BGTacticsDB.language == 'en' and 'tr' or 'en')
   end)
 
   local tabWidth = (WIDTH - 2 * PAD - 3 * GAP) / #ns.ORDER
@@ -281,12 +272,6 @@ function ns.Hide()
   end
 end
 
-function ns.SetLanguage(language)
-  BGTacticsDB.language = language
-  Print('Announcements in ' .. (language == 'tr' and 'Turkish.' or 'English.'))
-  Refresh()
-end
-
 -- Opens the window on entering a battleground, and closes it on leaving
 local function CheckZone()
   local isInMatch, key = GetBattleground()
@@ -307,9 +292,7 @@ SLASH_BGTACTICS2 = '/bgtactics'
 SlashCmdList.BGTACTICS = function(input)
   local command = (input or ''):lower():match('^%s*(.-)%s*$')
 
-  if command == 'tr' or command == 'en' then
-    ns.SetLanguage(command)
-  elseif ns.BGS[command] then
+  if ns.BGS[command] then
     shown = command
     ns.Show()
   elseif command == 'reset' then
@@ -320,7 +303,7 @@ SlashCmdList.BGTACTICS = function(input)
       frame:SetPoint('LEFT', UIParent, 'LEFT', 30, 80)
     end
   elseif command ~= '' then
-    Print('/bgt (open or close), /bgt wsg|ab|dsi|av, /bgt tr|en, /bgt reset')
+    Print('/bgt (open or close), /bgt wsg|ab|dsi|av, /bgt reset')
   elseif frame ~= nil and frame:IsShown() then
     ns.Hide()
   else
@@ -341,7 +324,6 @@ events:SetScript('OnEvent', function(_, event, name)
   if event == 'ADDON_LOADED' then
     if name == ADDON then
       BGTacticsDB = BGTacticsDB or {}
-      BGTacticsDB.language = BGTacticsDB.language or 'en'
     end
   elseif BGTacticsDB == nil then
     return

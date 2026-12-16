@@ -2,18 +2,17 @@
 
 <p align="center"><img src="Media/logo-400.png" alt="Battleground Tactics Forever logo" width="200"></p>
 
-A World of Warcraft Forever addon (Interface 16001). One click posts a battleground tactic to instance chat: Warsong Gulch, Arathi Basin, Darkspear Islands and Alterac Valley, in English or Turkish.
+A World of Warcraft Forever addon (Interface 16001). One click posts a battleground tactic to instance chat: Warsong Gulch, Arathi Basin, Darkspear Islands and Alterac Valley.
 
 <p align="center"><img src="Media/Screenshots/window.png" alt="The tactics window in Warsong Gulch"></p>
 
 ## Commands
 - `/bgt` or `/bgtactics`: open or close the window
 - `/bgt wsg|ab|dsi|av`: open a specific battleground
-- `/bgt tr|en`: announcement language
 - `/bgt reset`: reset the window position
 
 ## Editing the tactics
-The texts are in `Tactics.lua`. Each button is sent as one macro, which the game cuts at 255 bytes, including 4 bytes per line. Turkish letters take 2 bytes.
+The texts are in `Tactics.lua`. Each button is sent as one macro, which the game cuts at 255 bytes, including 4 bytes per line.
 
 ## Install
 Copy this folder to `World of Warcraft\_forever_\Interface\AddOns\BGTactics`.
