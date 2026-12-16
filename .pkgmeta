@@ -1,0 +1,10 @@
+package-as: BGTactics
+
+enable-nolib-creation: no
+
+ignore:
+  - CURSEFORGE.md
+  - README.md
+  - Media/logo.png
+  - Media/logo-400.png
+  - Media/Screenshots

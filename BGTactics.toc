@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: BGTactics
+## Notes: One click battleground tactics in instance chat. /bgt
+## Notes-trTR: Battleground taktiklerini tek tıkla instance chat'e yazar. /bgt
+## Author: Ahmet Burhan Simsek
+## Version: @project-version@
+## IconTexture: Interface\AddOns\BGTactics\Media\logo
+## Category: PvP
+## X-Category: PvP
+## SavedVariables: BGTacticsDB
+## X-Curse-Project-ID: 1880095
+## X-Website: https://github.com/simsekahmett/battlegroundtactics-forever
+
+Tactics.lua
+Core.lua
